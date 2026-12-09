@@ -58,7 +58,11 @@ GoRouter createAppRouter({String initialLocation = AppRoutes.market}) {
             routes: [
               GoRoute(
                 path: AppRoutes.holdings,
-                builder: (context, state) => const HoldingsScreen(),
+                builder: (context, state) => HoldingsScreen(
+                  onSelectStock: (symbol) =>
+                      context.push(AppRoutes.trade(symbol)),
+                  onExploreMarket: () => context.go(AppRoutes.market),
+                ),
               ),
             ],
           ),
