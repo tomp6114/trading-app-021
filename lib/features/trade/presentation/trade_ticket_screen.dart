@@ -2,6 +2,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
+import 'package:trading_app/app/router.dart';
 import 'package:trading_app/app/theme/app_theme.dart';
 import 'package:trading_app/app/theme/app_tokens.dart';
 import 'package:trading_app/app/theme/app_typography.dart';
@@ -105,7 +106,7 @@ class _TradeTicketScreenState extends State<TradeTicketScreen> {
               if (widget.onOrderExecuted != null) {
                 widget.onOrderExecuted!(args);
               } else {
-                context.pushReplacement('/trade-confirmation', extra: args);
+                context.pushReplacement(AppRoutes.tradeConfirmation, extra: args);
               }
             },
           ),

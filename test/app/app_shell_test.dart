@@ -97,4 +97,24 @@ void main() {
     await tester.pumpWidget(const SizedBox.shrink());
     feed.dispose();
   });
+
+  testWidgets('navigates Market -> TradeTicket -> OrderConfirmation -> Holdings', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const TradingApp());
+    await tester.pumpAndSettle();
+
+    await tester.tap(find.text('RELIANCE'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Buy RELIANCE'), findsOneWidget);
+    await tester.tap(find.text('Buy RELIANCE'));
+    await tester.pumpAndSettle();
+
+    expect(find.text('Order executed'), findsOneWidget);
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HoldingsScreen), findsOneWidget);
+  });
 }
