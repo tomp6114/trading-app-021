@@ -132,7 +132,7 @@ Any tool starting work must: read this file, run `git log --oneline -15` and `gi
 
 - [x] **P0 Setup**: `flutter create .` (project name `trading_app`), folder skeleton, packages, `analysis_options.yaml` (flutter_lints), Inter font assets, `.gitignore`, copy design files, README stub
 - [x] **P1 Foundation**: `Money` + percent helpers + tests, INR formatters, theme from tokens, bottom-nav shell (Market, Watchlist, Holdings) with go_router
-- [ ] **P2 Mock feed**: catalog, `Quote`, `MockFeed`, `PriceRepository`, `FeedConfig`, frame conflation, lifecycle pause, tests
+- [x] **P2 Mock feed**: catalog, `Quote`, `MockFeed`, `PriceRepository`, `FeedConfig`, frame conflation, lifecycle pause, tests
 - [ ] **P3 Market screen**: rows, tabular figures, flash, per-row rebuild, debug tick-rate sheet
 - [ ] **P4 Portfolio core**: storage wrapper, wallet/holding/order models, `OrderExecutor`, repository, tests
 - [ ] **P5 Ticket**: `TradeBloc`, live LTP and order value, inline validation, double-submit guard, confirmation screen
