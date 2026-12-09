@@ -136,7 +136,7 @@ Any tool starting work must: read this file, run `git log --oneline -15` and `gi
 - [x] **P3 Market screen**: rows, tabular figures, flash, per-row rebuild, debug tick-rate sheet
 - [x] **P4 Portfolio core**: storage wrapper, wallet/holding/order models, `OrderExecutor`, repository, tests
 - [x] **P5 Ticket**: `TradeBloc`, live LTP and order value, inline validation, double-submit guard, confirmation screen
-- [ ] **P6 Watchlists**: bloc, create/rename/delete, picker, reorder, remove, persistence, empty state, tap -> ticket
+- [x] **P6 Watchlists**: bloc, create/rename/delete, picker, reorder, remove, persistence, empty state, tap -> ticket
 - [ ] **P7 Holdings**: bloc, rows with live P&L, summary, sort (default P&L desc, throttled re-sort), empty state, small orders list
 - [ ] **P8 Hardening**: 50 ticks/sec profile-mode check, edge cases, corrupt storage, background/resume, analyze/test clean
 - [ ] **P9 Ship**: final README, walkthrough video, fresh-clone test of `flutter pub get && flutter run`, public repo, submit
