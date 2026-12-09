@@ -1,0 +1,60 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:trading_app/app/app.dart';
+import 'package:trading_app/app/theme/app_tokens.dart';
+import 'package:trading_app/features/holdings/presentation/holdings_screen.dart';
+import 'package:trading_app/features/market/presentation/market_screen.dart';
+import 'package:trading_app/features/watchlist/presentation/watchlist_screen.dart';
+
+void main() {
+  testWidgets('TradingApp starts on Market and switches bottom nav tabs', (
+    tester,
+  ) async {
+    await tester.pumpWidget(const TradingApp());
+    await tester.pumpAndSettle();
+
+    expect(find.byType(MarketScreen), findsOneWidget);
+    expect(find.text('NSE · LIVE'), findsOneWidget);
+
+    final theme = Theme.of(tester.element(find.byType(MarketScreen)));
+    expect(theme.scaffoldBackgroundColor, AppColors.background);
+    expect(theme.brightness, Brightness.dark);
+
+    await tester.tap(find.text('Watchlist'));
+    await tester.pumpAndSettle();
+    expect(find.byType(WatchlistScreen), findsOneWidget);
+
+    await tester.tap(find.text('Holdings'));
+    await tester.pumpAndSettle();
+    expect(find.byType(HoldingsScreen), findsOneWidget);
+
+    await tester.tap(find.text('Market'));
+    await tester.pumpAndSettle();
+    expect(find.byType(MarketScreen), findsOneWidget);
+  });
+
+  testWidgets('bottom navigation respects 48px tap targets and large text scale', (
+    tester,
+  ) async {
+    await tester.pumpWidget(
+      const MediaQuery(
+        data: MediaQueryData(
+          size: Size(360, 640),
+          textScaler: TextScaler.linear(2.0),
+        ),
+        child: TradingApp(),
+      ),
+    );
+    await tester.pumpAndSettle();
+
+    expect(tester.takeException(), isNull);
+
+    for (final label in ['Market', 'Watchlist', 'Holdings']) {
+      final size = tester.getSize(find.ancestor(
+        of: find.text(label),
+        matching: find.byType(InkWell),
+      ));
+      expect(size.height, greaterThanOrEqualTo(AppSpacing.tapTarget));
+    }
+  });
+}

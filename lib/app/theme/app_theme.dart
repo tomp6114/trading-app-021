@@ -186,6 +186,9 @@ abstract final class AppTheme {
         centerTitle: false,
         titleSpacing: AppSpacing.lg,
         titleTextStyle: AppTypography.headlineMd,
+        shape: Border(
+          bottom: BorderSide(color: AppColors.divider, width: 1),
+        ),
       ),
       cardTheme: CardThemeData(
         color: AppColors.surface,
