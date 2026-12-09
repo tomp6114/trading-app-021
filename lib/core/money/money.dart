@@ -24,9 +24,10 @@ class Money implements Comparable<Money> {
   /// Creates a [Money] amount from integer [paise].
   const Money(this.paise);
 
-  /// Creates a [Money] amount from whole [rupees] and optional [paise].
+  /// Creates a non-negative [Money] amount from whole [rupees] and [paise] (`0..99`).
   const Money.fromRupees(int rupees, [int paise = 0])
-      : paise = rupees * 100 + paise;
+      : assert(rupees >= 0 && paise >= 0 && paise < 100),
+        paise = rupees * 100 + paise;
 
   /// Zero monetary amount.
   static const Money zero = Money(0);
