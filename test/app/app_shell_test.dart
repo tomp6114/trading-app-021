@@ -116,5 +116,47 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.byType(HoldingsScreen), findsOneWidget);
+    expect(find.text('1 stock'), findsOneWidget);
+
+    // Sell all held RELIANCE shares back to zero -> returns to empty Holdings.
+    await tester.tap(find.byKey(const ValueKey('RELIANCE')));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Sell'));
+    await tester.pump();
+    await tester.tap(find.text('Sell RELIANCE'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Done'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(HoldingsScreen), findsOneWidget);
+    expect(find.text('0 stocks'), findsOneWidget);
+    expect(find.text('No holdings yet'), findsOneWidget);
+  });
+
+  testWidgets('manual feed pause is preserved across background and resume', (
+    tester,
+  ) async {
+    final feed = MockFeed(random: Random(8))..start();
+
+    await tester.pumpWidget(TradingApp(priceRepository: feed));
+    await tester.pump();
+
+    feed.pause();
+    expect(feed.config.value.paused, isTrue);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+
+    expect(feed.config.value.paused, isTrue);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    feed.dispose();
   });
 }

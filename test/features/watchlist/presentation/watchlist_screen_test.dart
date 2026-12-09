@@ -174,5 +174,41 @@ void main() {
       expect(find.text('TCS'), findsOneWidget);
       expect(watchlistRepo.currentState.activeList.symbols, ['TCS']);
     });
+
+    testWidgets('reordering watchlist rows preserves symbol price identity', (
+      tester,
+    ) async {
+      final (priceRepo, watchlistRepo) = await createDeps(
+        WatchlistsState(
+          lists: [
+            Watchlist(
+              id: 'wl-1',
+              name: 'Watchlist 1',
+              symbols: const ['RELIANCE', 'TCS'],
+            ),
+          ],
+          activeListId: 'wl-1',
+        ),
+      );
+      addTearDown(priceRepo.dispose);
+
+      await tester.pumpWidget(
+        wrapWatchlist(priceRepo: priceRepo, watchlistRepo: watchlistRepo),
+      );
+
+      final list = tester.widget<ReorderableListView>(
+        find.byType(ReorderableListView),
+      );
+      list.onReorder(0, 2);
+      await tester.pumpAndSettle();
+
+      expect(watchlistRepo.currentState.activeList.symbols, ['TCS', 'RELIANCE']);
+      final tcsY = tester.getTopLeft(find.byKey(const ValueKey('TCS'))).dy;
+      final relianceY =
+          tester.getTopLeft(find.byKey(const ValueKey('RELIANCE'))).dy;
+      expect(tcsY, lessThan(relianceY));
+      expect(find.text('₹4,100.00'), findsOneWidget);
+      expect(find.text('₹2,950.00'), findsOneWidget);
+    });
   });
 }
