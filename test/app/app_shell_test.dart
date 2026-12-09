@@ -1,10 +1,15 @@
+import 'dart:math';
+
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:trading_app/app/app.dart';
 import 'package:trading_app/app/theme/app_tokens.dart';
 import 'package:trading_app/features/holdings/presentation/holdings_screen.dart';
 import 'package:trading_app/features/market/presentation/market_screen.dart';
 import 'package:trading_app/features/watchlist/presentation/watchlist_screen.dart';
+import 'package:trading_app/feed/mock_feed.dart';
+import 'package:trading_app/feed/price_repository.dart';
 
 void main() {
   testWidgets('TradingApp starts on Market and switches bottom nav tabs', (
@@ -56,5 +61,40 @@ void main() {
       ));
       expect(size.height, greaterThanOrEqualTo(AppSpacing.tapTarget));
     }
+  });
+
+  testWidgets('pauses MockFeed when app is backgrounded and resumes from last price', (
+    tester,
+  ) async {
+    final feed = MockFeed(random: Random(5))..start();
+
+    await tester.pumpWidget(TradingApp(priceRepository: feed));
+    await tester.pump(const Duration(milliseconds: 250));
+    await tester.pump();
+
+    final repo = RepositoryProvider.of<PriceRepository>(
+      tester.element(find.byType(MarketScreen)),
+    );
+    expect(repo, same(feed));
+    expect(feed.config.value.paused, isFalse);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.paused);
+    await tester.pump();
+    expect(feed.config.value.paused, isTrue);
+
+    final pausedPrice = feed.latest('RELIANCE');
+    await tester.pump(const Duration(milliseconds: 250));
+    expect(feed.latest('RELIANCE'), pausedPrice);
+
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    await tester.pump();
+    expect(feed.config.value.paused, isFalse);
+
+    await tester.pumpWidget(const SizedBox.shrink());
+    feed.dispose();
   });
 }

@@ -1,6 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:trading_app/app/app.dart';
+import 'package:trading_app/feed/mock_feed.dart';
 
 void main() {
-  runApp(const TradingApp());
+  WidgetsFlutterBinding.ensureInitialized();
+  final feed = MockFeed()..start();
+  runApp(TradingApp(priceRepository: feed));
 }
