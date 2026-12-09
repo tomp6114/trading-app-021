@@ -140,11 +140,10 @@ class MockFeed implements PriceRepository {
     if (_disposed) {
       return;
     }
-    _running = true;
     if (_configNotifier.value.paused) {
       _configNotifier.value = _configNotifier.value.copyWith(paused: false);
     }
-    if (_timer == null) {
+    if (_running && _timer == null) {
       _startTimer();
     }
   }
