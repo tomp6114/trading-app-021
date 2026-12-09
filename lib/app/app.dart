@@ -5,6 +5,7 @@ import 'package:trading_app/app/router.dart';
 import 'package:trading_app/app/theme/app_theme.dart';
 import 'package:trading_app/core/storage/versioned_json_storage.dart';
 import 'package:trading_app/features/portfolio/data/portfolio_repository.dart';
+import 'package:trading_app/features/watchlist/data/watchlist_repository.dart';
 import 'package:trading_app/feed/mock_feed.dart';
 import 'package:trading_app/feed/price_repository.dart';
 
@@ -13,12 +14,14 @@ class TradingApp extends StatefulWidget {
   const TradingApp({
     this.priceRepository,
     this.portfolioRepository,
+    this.watchlistRepository,
     this.router,
     super.key,
   });
 
   final PriceRepository? priceRepository;
   final PortfolioRepository? portfolioRepository;
+  final WatchlistRepository? watchlistRepository;
   final GoRouter? router;
 
   @override
@@ -26,14 +29,18 @@ class TradingApp extends StatefulWidget {
 }
 
 class _TradingAppState extends State<TradingApp> {
+  late final _InMemoryJsonStorage _fallbackStorage = _InMemoryJsonStorage();
   late final GoRouter _router = widget.router ?? createAppRouter();
   late final PriceRepository _priceRepository =
       widget.priceRepository ?? MockFeed();
   late final bool _ownsPriceRepository = widget.priceRepository == null;
   late final PortfolioRepository _portfolioRepository =
       widget.portfolioRepository ??
-      (PortfolioRepository(_InMemoryJsonStorage())..load());
+      (PortfolioRepository(_fallbackStorage)..load());
   late final bool _ownsPortfolioRepository = widget.portfolioRepository == null;
+  late final WatchlistRepository _watchlistRepository =
+      widget.watchlistRepository ??
+      (WatchlistRepository(_fallbackStorage)..load());
   late final AppLifecycleListener _lifecycleListener;
   bool _pausedByLifecycle = false;
 
@@ -83,6 +90,9 @@ class _TradingAppState extends State<TradingApp> {
         RepositoryProvider<PriceRepository>.value(value: _priceRepository),
         RepositoryProvider<PortfolioRepository>.value(
           value: _portfolioRepository,
+        ),
+        RepositoryProvider<WatchlistRepository>.value(
+          value: _watchlistRepository,
         ),
       ],
       child: MaterialApp.router(
