@@ -130,7 +130,7 @@ Any tool starting work must: read this file, run `git log --oneline -15` and `gi
 
 ## 12. Progress
 
-- [ ] **P0 Setup**: `flutter create .` (project name `trading_app`), folder skeleton, packages, `analysis_options.yaml` (flutter_lints), Inter font assets, `.gitignore`, copy design files, README stub
+- [x] **P0 Setup**: `flutter create .` (project name `trading_app`), folder skeleton, packages, `analysis_options.yaml` (flutter_lints), Inter font assets, `.gitignore`, copy design files, README stub
 - [ ] **P1 Foundation**: `Money` + percent helpers + tests, INR formatters, theme from tokens, bottom-nav shell (Market, Watchlist, Holdings) with go_router
 - [ ] **P2 Mock feed**: catalog, `Quote`, `MockFeed`, `PriceRepository`, `FeedConfig`, frame conflation, lifecycle pause, tests
 - [ ] **P3 Market screen**: rows, tabular figures, flash, per-row rebuild, debug tick-rate sheet
