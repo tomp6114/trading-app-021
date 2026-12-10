@@ -103,11 +103,14 @@ The test suite (`test/`) covers:
 - `MockFeed` bounds (±10%), 5-paise tick alignment, frame conflation, and 50 ticks/sec/stock load (`mock_feed_test.dart`, `high_load_feed_test.dart`)
 - Watchlist CRUD, reorder price-identity preservation, Holdings throttled sorting, end-to-end navigation flows, and corrupt storage recovery (`watchlist_*_test.dart`, `holdings_*_test.dart`, `app_shell_test.dart`, `corrupt_storage_recovery_test.dart`)
 
+
 ## Walkthrough video
 
-Recorded on Android emulator (`Pixel_9a`, profile mode) demonstrating Market (`50/s` tick rate switch & live flashes), Buy/Sell tickets & Order confirmation, Watchlist picker + drag-to-reorder, and Holdings live P&L + sorting + recent orders:
+Recorded on a Xiaomi 14 Civi running a release APK (flutter build apk --release), demonstrating Market (tick-rate switching & live flashes), 
+Watchlist (CRUD, drag-reorder, removal, multi-list), Buy/Sell ticket (validation, insufficient balance, 
+oversell), Holdings (live P&L, sorting, recent orders), and persistence across an app restart:
 
-- [walkthrough.mp4](docs/demo/walkthrough.mp4)
+[Watch walkthrough video](https://drive.google.com/file/d/1xCmk2UbI0BgKXlnTZzdENA6isEdP6gvt/view?usp=drivesdk)
 
 ## Known limitations
 
