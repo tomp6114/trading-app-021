@@ -139,7 +139,7 @@ Any tool starting work must: read this file, run `git log --oneline -15` and `gi
 - [x] **P6 Watchlists**: bloc, create/rename/delete, picker, reorder, remove, persistence, empty state, tap -> ticket
 - [x] **P7 Holdings**: bloc, rows with live P&L, summary, sort (default P&L desc, throttled re-sort), empty state, small orders list
 - [x] **P8 Hardening**: 50 ticks/sec profile-mode check, edge cases, corrupt storage, background/resume, analyze/test clean
-- [ ] **P9 Ship**: final README, walkthrough video, fresh-clone test of `flutter pub get && flutter run`, public repo, submit
+- [x] **P9 Ship**: final README, walkthrough video, fresh-clone test of `flutter pub get && flutter run`, public repo, submit
 
 ### If time runs short, cut in this order
 1. Orders list screen (keep order history persisted).
