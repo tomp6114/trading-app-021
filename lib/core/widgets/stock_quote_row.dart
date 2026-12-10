@@ -162,22 +162,20 @@ class _StockQuoteRowState extends State<StockQuoteRow>
                         ),
                       ),
                       const SizedBox(width: AppSpacing.md),
-                      Flexible(
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.end,
-                          children: [
-                            PriceText(price: _quote.ltp, color: ltpColor),
-                            const SizedBox(height: 2),
-                            ChangeText(
-                              change: _quote.change,
-                              changeBps: _quote.changeBps,
-                              format: widget.showChangeAmount
-                                  ? ChangeTextFormat.quoteChange
-                                  : ChangeTextFormat.percentOnly,
-                            ),
-                          ],
-                        ),
+                      Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          PriceText(price: _quote.ltp, color: ltpColor),
+                          const SizedBox(height: 2),
+                          ChangeText(
+                            change: _quote.change,
+                            changeBps: _quote.changeBps,
+                            format: widget.showChangeAmount
+                                ? ChangeTextFormat.quoteChange
+                                : ChangeTextFormat.percentOnly,
+                          ),
+                        ],
                       ),
                       if (widget.trailing != null) ...[
                         const SizedBox(width: AppSpacing.md),

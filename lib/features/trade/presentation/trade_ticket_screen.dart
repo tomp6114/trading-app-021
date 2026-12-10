@@ -288,23 +288,21 @@ class _TicketHeader extends StatelessWidget {
                 ),
               ),
               const SizedBox(width: AppSpacing.sm),
-              Flexible(
-                child: ValueListenableBuilder<Quote>(
-                  valueListenable: quoteListenable,
-                  builder: (context, quote, _) {
-                    return Column(
-                      mainAxisSize: MainAxisSize.min,
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children: [
-                        PriceText(price: quote.ltp),
-                        ChangeText(
-                          change: quote.change,
-                          changeBps: quote.changeBps,
-                        ),
-                      ],
-                    );
-                  },
-                ),
+              ValueListenableBuilder<Quote>(
+                valueListenable: quoteListenable,
+                builder: (context, quote, _) {
+                  return Column(
+                    mainAxisSize: MainAxisSize.min,
+                    crossAxisAlignment: CrossAxisAlignment.end,
+                    children: [
+                      PriceText(price: quote.ltp),
+                      ChangeText(
+                        change: quote.change,
+                        changeBps: quote.changeBps,
+                      ),
+                    ],
+                  );
+                },
               ),
             ],
           ),
